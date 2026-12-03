@@ -39,8 +39,11 @@ int32_t handle_mouse_input(AInputEvent* event) {
     case AMOTION_EVENT_ACTION_BUTTON_RELEASE:
       return send_mouse_button_event(AMotionEvent_getButtonState(event), false);
     case AMOTION_EVENT_ACTION_SCROLL:
+      // it interprets positive values as down or right direction,
+      // while AMOTION_EVENT_AXIS_VSCROLL returns positive value for up scroll
+      // https://developer.android.com/ndk/reference/group/input#group___input_1ggafa231099d07583c3ed0981e0bb665f55ad11be04b4b81715cad905ee9fa348e99
       yabe_compositor_axis(
-        0, AMotionEvent_getAxisValue(event, AMOTION_EVENT_AXIS_VSCROLL, 0));
+        0, -AMotionEvent_getAxisValue(event, AMOTION_EVENT_AXIS_VSCROLL, 0));
       return 1;
     case AMOTION_EVENT_ACTION_MOVE:
     case AMOTION_EVENT_ACTION_HOVER_MOVE: {
