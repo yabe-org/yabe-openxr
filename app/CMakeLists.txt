@@ -55,10 +55,14 @@ set_target_properties(xkbcommon PROPERTIES
 )
 add_dependencies(xkbcommon xkbcommon_project)
 
-set(COMPOSITOR_SUBMODULE_DIR ${CMAKE_CURRENT_LIST_DIR}/../yabe-compositor)
+include(${CMAKE_CURRENT_LIST_DIR}/local.cmake OPTIONAL)
+if(NOT DEFINED YABE_COMPOSITOR_DIR)
+  set(YABE_COMPOSITOR_DIR ${CMAKE_CURRENT_LIST_DIR}/../yabe-compositor)
+endif()
+message(STATUS "yabe-compositor source: ${YABE_COMPOSITOR_DIR}")
 ExternalProject_Add(
     yabe_compositor_project
-    SOURCE_DIR ${COMPOSITOR_SUBMODULE_DIR}
+    SOURCE_DIR ${YABE_COMPOSITOR_DIR}
     BUILD_ALWAYS TRUE
     CONFIGURE_COMMAND meson setup <BINARY_DIR> <SOURCE_DIR> --cross-file ${CMAKE_CURRENT_BINARY_DIR}/meson_cross.txt
     BUILD_COMMAND meson compile -C <BINARY_DIR>
@@ -94,7 +98,7 @@ target_include_directories(${PROJECT_NAME}
   PRIVATE src
   SYSTEM PRIVATE
   ${ANDROID_NDK}/sources/android/native_app_glue
-  ${COMPOSITOR_SUBMODULE_DIR}
+  ${YABE_COMPOSITOR_DIR}
 )
 
 add_dependencies(${PROJECT_NAME}

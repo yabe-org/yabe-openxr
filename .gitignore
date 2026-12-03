@@ -1,6 +1,8 @@
 .gradle/
 .kotlin/
 
+/app/local.cmake
+
 .cxx/
 build/
 # app/assets
